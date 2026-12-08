@@ -1,0 +1,27 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Kestrel returns risk</title>
+<style>body{font:15px system-ui;max-width:760px;margin:24px auto;padding:0 14px;color:#222}label{display:block;margin:8px 0 2px;font-size:13px;color:#555}
+input,select{padding:6px;width:100%;box-sizing:border-box}.g{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}button{margin-top:14px;padding:10px 18px;font-size:15px}
+.r{margin-top:18px;padding:14px;border-radius:8px;background:#f3f3f3}.high{background:#fde2e2}.elevated{background:#fff1d6}.normal{background:#e3f4e3}.e{color:#b00}</style>
+<h2>Kestrel — returns risk for one order</h2>
+<div class=g>
+<div><label>Product</label><select id=sku></select></div>
+<div><label>Channel</label><select id=sales_channel><option>app<option>web<option>marketplace<option>partner_outlet</select></div>
+<div><label>Payment</label><select id=payment_mode><option>prepaid_upi<option>prepaid_card<option>cod<option>emi</select></div>
+<div><label>Discount %</label><input id=discount_pct type=number value=10></div>
+<div><label>Quantity</label><input id=qty type=number value=1></div>
+<div><label>Order value (₹)</label><input id=order_value_inr type=number value=5000></div>
+<div><label>Promised delivery days</label><input id=promised_delivery_days type=number value=5></div>
+<div><label>Customer past orders</label><input id=customer_prior_orders type=number value=1></div>
+<div><label>Customer past returns</label><input id=customer_prior_returns type=number value=0></div>
+<div><label>Shield member</label><select id=shield_member><option>N<option>Y</select></div>
+<div><label>Gift</label><select id=is_gift><option>N<option>Y</select></div></div>
+<button onclick=go()>Score order</button><div id=out></div>
+<script>
+fetch('/products').then(r=>r.json()).then(l=>sku.innerHTML=l.map(p=>`<option value=${p.sku}>${p.model_name}`).join(''));
+async function go(){const b={};document.querySelectorAll('input,select').forEach(e=>b[e.id]=e.type=='number'?+e.value:e.value);
+ try{const r=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json();
+ if(!r.ok){out.innerHTML=`<div class="r e">${j.error}</div>`;return}
+ out.innerHTML=`<div class="r ${j.risk_band}"><b>${(j.return_probability*100).toFixed(1)}% chance of return</b> — ${j.risk_band}<br>Action: <b>${j.recommended_action.replace(/_/g,' ')}</b> (expected gain of a call ≈ ₹${j.expected_gain_of_call_inr})
+ <ul>${j.reasons.map(x=>`<li>${x.factor}: ${x.value} — ${x.effect}`).join('')}</ul><small>${j.note}</small></div>`}
+ catch(e){out.innerHTML='<div class="r e">Service unreachable. Please try again.</div>'}}
+</script>

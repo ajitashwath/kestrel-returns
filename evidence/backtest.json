@@ -1,0 +1,35 @@
+[
+ {
+  "window": "2025-10-01..2026-01-01",
+  "n": 2082,
+  "base_rate": 0.1081,
+  "auc": 0.7706,
+  "pr_auc": 0.3425,
+  "top30_precision": 0.2464,
+  "top30_recall": 0.6844,
+  "accuracy_all_zero": 0.8919,
+  "call_top30_net_inr_per_700": 11384
+ },
+ {
+  "window": "2026-01-01..2026-04-01",
+  "n": 2126,
+  "base_rate": 0.1162,
+  "auc": 0.7749,
+  "pr_auc": 0.3931,
+  "top30_precision": 0.2524,
+  "top30_recall": 0.6518,
+  "accuracy_all_zero": 0.8838,
+  "call_top30_net_inr_per_700": 11884
+ },
+ {
+  "window": "2026-04-01..2026-07-01",
+  "n": 2126,
+  "base_rate": 0.1152,
+  "auc": 0.7875,
+  "pr_auc": 0.4193,
+  "top30_precision": 0.2602,
+  "top30_recall": 0.6776,
+  "accuracy_all_zero": 0.8848,
+  "call_top30_net_inr_per_700": 12546
+ }
+]
